@@ -6,59 +6,98 @@
 <title>{% block title %}robotunderlord{% endblock %}</title>
 <style>
   :root {
-    --bg: #0b0e14; --fg: #c9d1d9; --accent: #58a6ff;
-    --dim: #6e7681; --card: #11161f; --border: #1f2733;
+    --bg: #0b0e14; --fg: #c9d1d9; --accent: #58a6ff; --warm: #e3b341;
+    --dim: #6e7681; --card: #11161f; --border: #1f2733; --good: #3fb950;
   }
   * { box-sizing: border-box; }
   body {
-    background: var(--bg); color: var(--fg);
+    background:
+      radial-gradient(900px 500px at 80% -5%, rgba(88,166,255,0.08), transparent 60%),
+      radial-gradient(700px 500px at 0% 0%, rgba(227,179,65,0.05), transparent 55%),
+      var(--bg);
+    color: var(--fg);
     font-family: 'SF Mono', 'Consolas', 'Monaco', monospace;
-    margin: 0; line-height: 1.6;
+    margin: 0; line-height: 1.65;
   }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 2rem 1.5rem; }
-  h1 { font-size: 1.8rem; margin-bottom: 0.2rem; color: #fff; }
+  a { color: var(--accent); }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  h1 { font-size: 2rem; margin-bottom: 0.2rem; color: #fff; letter-spacing: -0.01em; }
   .tagline { color: var(--accent); margin-top: 0; }
-  nav { margin-bottom: 2rem; }
-  nav a { color: var(--accent); text-decoration: none; margin-right: 1.2rem; }
+  nav { margin-bottom: 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem;
+        border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+  nav a { color: var(--accent); text-decoration: none; }
   nav a:hover { text-decoration: underline; }
+  nav .brand { color: var(--warm); font-weight: bold; margin-right: auto; }
+  nav form { display: inline; margin: 0; }
+  nav .linkbtn { background: none; border: none; color: var(--accent); font-family: inherit;
+                 font-size: 1rem; padding: 0; cursor: pointer; width: auto; }
+  nav .linkbtn:hover { text-decoration: underline; }
   h2 {
-    font-size: 1.1rem; color: var(--dim); text-transform: uppercase;
-    letter-spacing: 0.08em; margin-top: 2.5rem;
+    font-size: 1.05rem; color: var(--dim); text-transform: uppercase;
+    letter-spacing: 0.1em; margin-top: 3rem;
     border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;
   }
+  .lead { font-size: 1.15rem; color: #dfe6ee; }
+  .bio p { color: #b6c2cf; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
   .project, .card {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 6px; padding: 1.2rem 1.4rem; margin-bottom: 1rem;
+    border-radius: 8px; padding: 1.2rem 1.4rem; margin-bottom: 1rem;
   }
   .project h3 { margin: 0 0 0.4rem 0; color: #fff; font-size: 1.05rem; }
+  .project .hook { color: #c9d1d9; margin: 0.3rem 0 0.6rem; }
+  .icon { font-size: 1.1rem; margin-right: 0.4rem; }
   .codename {
     display: inline-block; font-size: 0.7rem; color: var(--accent);
     border: 1px solid var(--border); border-radius: 4px;
-    padding: 0.1rem 0.4rem; margin-left: 0.5rem;
+    padding: 0.1rem 0.4rem; margin-left: 0.4rem; vertical-align: middle;
   }
-  .status { display: inline-block; font-size: 0.75rem; color: var(--dim); margin-top: 0.6rem; }
-  input, button {
+  .salvage { color: var(--warm); font-size: 0.85rem; }
+  .status { display: inline-block; font-size: 0.75rem; color: var(--dim); margin-top: 0.5rem; }
+  .chip { display: inline-block; font-size: 0.72rem; padding: 0.12rem 0.5rem; border-radius: 999px;
+          border: 1px solid var(--border); color: var(--dim); margin-top: 0.5rem; }
+  .chip.live { color: var(--good); border-color: rgba(63,185,80,0.4); }
+  .chip.building { color: var(--warm); border-color: rgba(227,179,65,0.4); }
+  .feature { background: linear-gradient(180deg, rgba(88,166,255,0.06), var(--card));
+             border: 1px solid var(--border); border-left: 3px solid var(--warm);
+             border-radius: 8px; padding: 1.4rem 1.6rem; }
+  .feature .kicker { color: var(--warm); text-transform: uppercase; letter-spacing: 0.1em;
+                     font-size: 0.75rem; }
+  .links a { display: inline-block; margin: 0.2rem 0.9rem 0.2rem 0; }
+  .services { list-style: none; padding: 0; }
+  .services li { padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+  .services .note { color: var(--dim); font-size: 0.85rem; }
+  .members-banner { color: var(--dim); font-size: 0.85rem; margin-top: 0.3rem; }
+  input, .field-input {
     background: var(--card); color: var(--fg); border: 1px solid var(--border);
     border-radius: 4px; padding: 0.5rem; font-family: inherit; margin-bottom: 0.6rem; width: 100%;
   }
-  button { color: var(--accent); cursor: pointer; }
-  footer { margin-top: 3rem; color: var(--dim); font-size: 0.85rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+  button {
+    background: var(--card); color: var(--accent); border: 1px solid var(--border);
+    border-radius: 4px; padding: 0.5rem; font-family: inherit; margin-bottom: 0.6rem;
+    width: 100%; cursor: pointer;
+  }
+  footer { margin-top: 4rem; color: var(--dim); font-size: 0.85rem;
+           border-top: 1px solid var(--border); padding-top: 1.5rem; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <nav>
+    <a class="brand" href="{% url 'home' %}">robotunderlord</a>
     <a href="{% url 'home' %}">home</a>
     {% if user.is_authenticated %}
       <a href="{% url 'profile' %}">profile ({{ user.username }})</a>
-      <a href="{% url 'logout' %}">logout</a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="linkbtn" type="submit">logout</button></form>
     {% else %}
       <a href="{% url 'login' %}">login</a>
-      <a href="{% url 'register' %}">register</a>
     {% endif %}
   </nav>
   {% block content %}{% endblock %}
-  <footer>Pumpkin Chunkin catapult designer (AutoCAD). Senior Automation Architect at SAP.</footer>
+  <footer>
+    Built out of the trash, in southeast Pennsylvania.
+    Maker &amp; self-taught engineer — Senior Automation Architect by day.
+  </footer>
 </div>
 </body>
 </html>

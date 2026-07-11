@@ -1,10 +1,17 @@
 from django.contrib.auth.decorators import login_required
+from django.http import HttpResponse
 from django.shortcuts import render
 
 
 @login_required
 def my_profile(request):
     return render(request, 'profiles/profile.html', {'profile': request.user.profile})
+
+
+def auth_check(request):
+    if request.user.is_authenticated:
+        return HttpResponse(status=200)
+    return HttpResponse(status=401)
 
 
 from django.contrib.auth import login

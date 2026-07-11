@@ -1,8 +1,9 @@
 {% extends 'base.html' %}
 {% block content %}
-<h2>{{ profile.user.username }}'s profile</h2>
+<h2>{{ profile.user.username }}</h2>
 <div class="card">
-  <p>{{ profile.bio|default:'No bio yet.' }}</p>
-  <p class="status">Steam ID: {{ profile.steam_id|default:'not linked' }}</p>
+  <p>{{ profile.bio|default:'Member of the workshop.' }}</p>
+  <p class="status">You're logged in — the LAN services index is on the
+    <a href="{% url 'home' %}">home page</a>, under Services.</p>
 </div>
 {% endblock %}

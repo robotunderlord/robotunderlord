@@ -81,3 +81,15 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'home'
 LOGOUT_REDIRECT_URL = 'home'
+
+# Behind Pippin's HAProxy (TLS terminated at the edge, forwarded as http + X-Forwarded-Proto).
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+CSRF_TRUSTED_ORIGINS = ['https://robotunderlord.com', 'https://www.robotunderlord.com']
+
+SESSION_COOKIE_DOMAIN = '.robotunderlord.com'
+
+# Secure cookies in production (public site is served over TLS at the edge). Off under
+# DEBUG so local http:// health checks / dev still work.
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
+SESSION_COOKIE_HTTPONLY = True
