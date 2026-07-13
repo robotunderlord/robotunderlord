@@ -50,16 +50,30 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'sandbox.wsgi.application'
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.environ.get('DB_NAME', 'robotunderlord'),
-        'USER': os.environ.get('DB_USER', 'robotunderlord'),
-        'PASSWORD': os.environ['DB_PASSWORD'],
-        'HOST': os.environ.get('DB_HOST', '192.168.11.16'),
-        'PORT': os.environ.get('DB_PORT', '5432'),
+# DB_ENGINE=sqlite (default) is the Shire v1 cluster deploy — the `public`
+# namespace is DMZ-walled off from 192.168.x (see pi-cluster
+# shire/10-namespaces-and-dmz-policy.yaml), so it cannot reach Erebor's
+# Postgres anyway. Set DB_ENGINE=postgresql (with DB_PASSWORD) for the
+# eventual Postgres-on-Erebor upgrade once the site moves off the DMZ wall
+# or a punched-through path exists.
+if os.environ.get('DB_ENGINE', 'sqlite') == 'postgresql':
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': os.environ.get('DB_NAME', 'robotunderlord'),
+            'USER': os.environ.get('DB_USER', 'robotunderlord'),
+            'PASSWORD': os.environ['DB_PASSWORD'],
+            'HOST': os.environ.get('DB_HOST', '192.168.11.16'),
+            'PORT': os.environ.get('DB_PORT', '5432'),
+        }
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': os.environ.get('DB_NAME', str(BASE_DIR / 'db' / 'db.sqlite3')),
+        }
+    }
 
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
