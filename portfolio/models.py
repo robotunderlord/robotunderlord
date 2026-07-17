@@ -1,3 +1,5 @@
+"""Content models for the public robotunderlord.com hub."""
+
 from django.db import models
 
 
@@ -22,9 +24,12 @@ class Project(models.Model):
     order = models.IntegerField(default=0)
 
     class Meta:
+        """Model metadata."""
+
         ordering = ['order', 'title']
 
     def __str__(self):
+        """Return the string representation."""
         return self.title
 
 
@@ -55,13 +60,17 @@ class Link(models.Model):
     order = models.IntegerField(default=0)
 
     class Meta:
+        """Model metadata."""
+
         ordering = ['order', 'label']
 
     def __str__(self):
+        """Return the string representation."""
         return self.label
 
     @property
     def is_public(self):
+        """Whether this link is externally visible to everyone."""
         return self.visibility == self.PUBLIC
 
 
@@ -85,9 +94,12 @@ class Episode(models.Model):
     order = models.IntegerField(default=0)
 
     class Meta:
+        """Model metadata."""
+
         ordering = ['order', 'title']
 
     def __str__(self):
+        """Return the string representation."""
         return self.title
 
 
@@ -111,7 +123,10 @@ class Offering(models.Model):
     order = models.IntegerField(default=0)
 
     class Meta:
+        """Model metadata."""
+
         ordering = ['order', 'title']
 
     def __str__(self):
+        """Return the string representation."""
         return self.title

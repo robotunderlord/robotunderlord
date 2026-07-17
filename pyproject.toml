@@ -1,0 +1,20 @@
+# Python tooling + version config for robotunderlord.com (the public brand hub).
+# This is the canonical VERSION source and holds the lint config the central
+# `validate` gate (forge-workflows) honours — ruff + pydocstyle, backing the
+# README badges. Django-generated migrations are excluded from both linters.
+[project]
+name = "robotunderlord"
+version = "0.1.0"          # 0.x.y = pre-production; bump to 1.0.0 when it goes to production
+description = "The public robotunderlord.com brand hub — a Django portfolio/links site for Eric's maker channel."
+requires-python = ">=3.12"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+# Auto-generated Django migrations + collected static are not hand-authored code.
+extend-exclude = ["*/migrations/*", "staticfiles", ".venv"]
+
+[tool.pydocstyle]
+convention = "pep257"
+# Skip Django's auto-generated migrations (not hand-authored code).
+match_dir = "^(?!migrations|\\.venv|staticfiles).*"

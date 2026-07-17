@@ -71,7 +71,7 @@ PUBLIC_LINKS = [
 # rendered into anonymous HTML. .int hostnames resolve on-LAN only (ns1), so the
 # boundary holds even for a logged-in user off-network. Never a raw IP here.
 INTERNAL_LINKS = [
-    dict(order=1, label='WireTap', url='http://call.int.robotunderlord.com:8090/',
+    dict(order=1, label='WireTap', url='https://call.robotunderlord.com/',
          description='Live call-audio tap + recordings for the wizard\'s phone line.'),
     dict(order=2, label='Home Assistant', url='https://hass.int.robotunderlord.com/',
          description='The house brain — dashboards, automations, red alert.'),
@@ -102,10 +102,13 @@ OFFERINGS = [
 
 
 class Command(BaseCommand):
+    """Management command that seeds the canonical branded content."""
+
     help = 'Seed robotunderlord.com with the canonical branded content (idempotent).'
 
     @transaction.atomic
     def handle(self, *args, **options):
+        """Rewrite the content tables to the canonical set defined above."""
         Project.objects.all().delete()
         Link.objects.all().delete()
         Episode.objects.all().delete()
@@ -113,10 +116,10 @@ class Command(BaseCommand):
 
         for p in PROJECTS:
             Project.objects.create(**p)
-        for l in PUBLIC_LINKS:
-            Link.objects.create(visibility=Link.PUBLIC, **l)
-        for l in INTERNAL_LINKS:
-            Link.objects.create(visibility=Link.INTERNAL, **l)
+        for link in PUBLIC_LINKS:
+            Link.objects.create(visibility=Link.PUBLIC, **link)
+        for link in INTERNAL_LINKS:
+            Link.objects.create(visibility=Link.INTERNAL, **link)
         for e in EPISODES:
             Episode.objects.create(**e)
         for o in OFFERINGS:

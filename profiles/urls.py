@@ -1,4 +1,7 @@
+"""URL routes for the profiles app."""
+
 from django.urls import path
+
 from . import views
 
 # NOTE: public self-registration is deliberately NOT routed here. The steam/DST

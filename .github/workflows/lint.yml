@@ -1,0 +1,24 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# Lint — CALLS the central reusable gate. No hand-rolled linting here.
+# ══════════════════════════════════════════════════════════════════════════════
+# STANDARD repo: linting is the shared forge-workflows `validate.yml` reusable
+# (yamllint + ruff + pydocstyle + gitleaks). This repo just calls it.
+#   • chart_dir: ""   → no Helm chart (a Django web app, deployed via Dockerfile).
+#   • python: true    → run ruff + pydocstyle over the Django code (backs the
+#                       README ruff/pydocstyle badges). Config lives in pyproject.toml.
+# TODO(path mismatch): the central `validate.yml` is a forgejo reusable; on the
+# github mirror this caller won't resolve until a github-hosted mirror exists.
+# CI home for this repo is the forge — track github parity separately, don't block.
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+jobs:
+  validate:
+    uses: robotunderlord/forge-workflows/.forgejo/workflows/validate.yml@main
+    with:
+      chart_dir: ""
+      python: true

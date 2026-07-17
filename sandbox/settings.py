@@ -1,5 +1,7 @@
-from pathlib import Path
+"""Django settings for the sandbox project (robotunderlord.com)."""
+
 import os
+from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 

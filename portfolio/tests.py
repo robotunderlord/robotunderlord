@@ -1,3 +1,3 @@
-from django.test import TestCase
+"""Tests for the portfolio app."""
 
 # Create your tests here.
