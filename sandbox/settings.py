@@ -98,7 +98,8 @@ LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'home'
 LOGOUT_REDIRECT_URL = 'home'
 
-# Behind Pippin's HAProxy (TLS terminated at the edge, forwarded as http + X-Forwarded-Proto).
+# Behind the theshire-ha_proxy cluster ingress (Pippin is decommissioned): TLS is terminated
+# at the edge and forwarded as http + X-Forwarded-Proto.
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 CSRF_TRUSTED_ORIGINS = ['https://robotunderlord.com', 'https://www.robotunderlord.com']
 

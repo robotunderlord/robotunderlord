@@ -1,0 +1,28 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# ci — thin caller into the CENTRAL reusable validate gate (forge-side, CI home)
+# ══════════════════════════════════════════════════════════════════════════════
+# Imports robotunderlord/forge-workflows validate.yml — the ONE central gate
+# (yamllint · ruff · pydocstyle · gitleaks). No lint logic is duplicated here; it
+# lives once on the egg and every service repo calls it. This caller is what the
+# README lint/ruff/pydocstyle badges point at (forge is CI home).
+#
+#   chart_dir: ""    → no Helm chart (Django web app, deployed via Dockerfile).
+#   python:    true  → run ruff + pydocstyle over the Django code. Config lives in
+#                      pyproject.toml (migrations excluded from both linters).
+#
+# The github-hosted .github/workflows/lint.yml mirrors this inline for immediate
+# push status, since GitHub cannot `uses:` a Forgejo reusable.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request: {}
+  workflow_dispatch: {}
+
+jobs:
+  validate:
+    uses: robotunderlord/forge-workflows/.forgejo/workflows/validate.yml@main
+    with:
+      chart_dir: ""
+      python: true

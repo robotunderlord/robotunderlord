@@ -1,24 +1,36 @@
 # ══════════════════════════════════════════════════════════════════════════════
-# Lint — CALLS the central reusable gate. No hand-rolled linting here.
+# lint — github MIRROR of the forge ci.yml gate. Fires on every push (safe, hosted).
 # ══════════════════════════════════════════════════════════════════════════════
-# STANDARD repo: linting is the shared forge-workflows `validate.yml` reusable
-# (yamllint + ruff + pydocstyle + gitleaks). This repo just calls it.
-#   • chart_dir: ""   → no Helm chart (a Django web app, deployed via Dockerfile).
-#   • python: true    → run ruff + pydocstyle over the Django code (backs the
-#                       README ruff/pydocstyle badges). Config lives in pyproject.toml.
-# TODO(path mismatch): the central `validate.yml` is a forgejo reusable; on the
-# github mirror this caller won't resolve until a github-hosted mirror exists.
-# CI home for this repo is the forge — track github parity separately, don't block.
-name: Lint
+# CI home is the FORGE (.forgejo/workflows/ci.yml calls the central validate gate).
+# GitHub cannot `uses:` a Forgejo reusable, so this mirror runs the SAME read-only
+# checks inline (yamllint + ruff + pydocstyle) on ubuntu-latest for immediate push
+# status. Keep the check set in sync with the central validate gate.
+name: lint
 
 on:
   push:
     branches: [main]
   workflow_dispatch: {}
 
+concurrency:
+  group: lint-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  validate:
-    uses: robotunderlord/forge-workflows/.forgejo/workflows/validate.yml@main
-    with:
-      chart_dir: ""
-      python: true
+  lint:
+    name: yamllint + ruff + pydocstyle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: install linters
+        run: pip install --quiet yamllint ruff pydocstyle
+      - name: yamllint (relaxed — matches the central gate)
+        run: |
+          yamllint -d "{extends: relaxed, rules: {line-length: disable, comments: disable, document-start: disable}}" .
+      - name: ruff
+        run: ruff check .
+      - name: pydocstyle (pep257 — migrations excluded via pyproject.toml)
+        run: pydocstyle --convention=pep257 .
