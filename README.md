@@ -30,6 +30,11 @@ The four facts every service in the fleet declares (see also `docs/topology.draw
 Pattern reference: `bigfolk-hass` (the fleet's on-VLAN service template). Where `bigfolk-hass` is
 **INTERNAL / LAN-only**, this repo is the fleet's **PUBLIC-FACING** counterpart.
 
+**This is the app-code repo, not the deploy repo.** The Helm chart, the build/push/deploy pipeline
+and the live k8s spec all live in the separate `bigfolk-public` repo (one-service/one-repo/one-chart
+convention) — see [`docs/breadcrumb.md`](docs/breadcrumb.md) for the as-built reconcile, the live
+cluster state as verified 2026-07-22, and an open internal-links invariant question left for Eric.
+
 ## Layout
 
 ```
